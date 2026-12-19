@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جين — مختبر النسخ والترجمة | Eng Amer Karim · AK125</title>
+<meta name="description" content="جين: اكتب تسلسل DNA، والصفحة تنسخه لـ mRNA وتترجمه لأحماض أمينية بكودونات حقيقية — مع فحص كودون البداية والتوقف.">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarim114-hab",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#e8f4f6; --dim:#93aeb6; --cyan:#4fd6e0; --mint:#7ce0a8;
+    --amber:#f0c268; --bad:#f08a8a; --bg:#06141a; --bg2:#08202a;
+    --line:rgba(79,214,224,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 82% -8%, rgba(79,214,224,.16), transparent 60%),
+      radial-gradient(760px 460px at 6% 104%, rgba(124,224,168,.12), transparent 62%),
+      linear-gradient(180deg,var(--bg) 0%, var(--bg2) 58%, #041015 100%);
+    color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:13px clamp(14px,4vw,42px);
+    border-bottom:1px solid var(--line);
+    background:rgba(4,16,21,.78); backdrop-filter:blur(9px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-size:15px}
+  .brand .seal{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#4fd6e0,#1d7d8c); color:#04161b; font-weight:800; font-size:12px;
+    box-shadow:0 0 16px rgba(79,214,224,.45);
+  }
+  nav.top{display:flex; gap:4px; flex-wrap:wrap}
+  nav.top a{font-size:13px; color:var(--dim); padding:6px 10px; border-radius:8px}
+  nav.top a:hover{color:var(--ink); background:rgba(79,214,224,.1); text-decoration:none}
+
+  .scene-wrap{padding:clamp(10px,2vw,20px) clamp(10px,3vw,32px) 0}
+  #scene{width:100%; height:clamp(170px,26vw,260px); display:block; border-radius:16px; border:1px solid var(--line); background:#04121a}
+  .scene-cap{display:flex; justify-content:space-between; gap:12px; padding:8px 4px 0; font-size:12.5px; color:var(--dim)}
+
+  main{max-width:1080px; margin:0 auto; padding:0 clamp(12px,3vw,24px) 64px}
+  .hero{padding:clamp(20px,4vw,40px) 0 6px; text-align:center}
+  h1{font-size:clamp(30px,6vw,52px); margin:0 0 10px; font-weight:800; letter-spacing:.5px;
+     background:linear-gradient(180deg,#eafcff,#4fd6e0 76%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p{margin:0 auto; max-width:640px; color:var(--dim); font-size:clamp(14px,2.1vw,17px); line-height:1.95}
+
+  .panel{margin-top:20px; padding:clamp(15px,3vw,24px); border:1px solid var(--line); border-radius:16px;
+         background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+  .panel h2{font-size:14px; margin:0 0 10px; color:var(--cyan); letter-spacing:.4px}
+  textarea#dna{
+    width:100%; min-height:104px; resize:vertical; padding:14px;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15px; line-height:1.9;
+    color:#dffbff; background:#04141b; border:1px solid var(--line); border-radius:12px;
+    direction:ltr; text-align:left;
+  }
+  textarea#dna:focus{outline:2px solid rgba(79,214,224,.55); outline-offset:1px}
+  .row{display:flex; flex-wrap:wrap; gap:8px}
+  .btn{
+    cursor:pointer; font-family:inherit; font-size:15px; font-weight:700;
+    padding:11px 22px; border-radius:10px; border:1px solid rgba(79,214,224,.65);
+    color:#03161b; background:linear-gradient(180deg,#8ef0f8,#3ec3d0);
+    box-shadow:0 12px 30px -16px rgba(79,214,224,.9); transition:transform .15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500; font-size:13.5px; padding:9px 15px; box-shadow:none}
+  .btn.ghost:hover{background:rgba(79,214,224,.09)}
+  .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; justify-content:space-between}
+
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:16px}
+  .stat{padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:rgba(79,214,224,.05)}
+  .stat b{display:block; font-size:22px; color:#dffbff; font-family:ui-monospace,monospace}
+  .stat span{font-size:12px; color:var(--dim)}
+
+  .msg{margin-top:12px; font-size:13.5px; padding:10px 14px; border-radius:10px; border:1px solid transparent; display:none}
+  .msg.on{display:block}
+  .msg.ok{color:#c9f7dd; background:rgba(124,224,168,.1); border-color:rgba(124,224,168,.35)}
+  .msg.warn{color:#f7e3bd; background:rgba(240,194,104,.1); border-color:rgba(240,194,104,.35)}
+  .msg.err{color:#ffd5d5; background:rgba(240,138,138,.1); border-color:rgba(240,138,138,.4)}
+
+  .block{margin-top:22px}
+  .block h3{font-size:13.5px; color:var(--dim); margin:0 0 8px; font-weight:600; letter-spacing:.3px}
+  .seq{
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15px; line-height:2.1;
+    direction:ltr; text-align:left; word-break:break-all;
+    padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#04141b;
+    max-height:180px; overflow:auto;
+  }
+  .seq .t{color:var(--amber)}
+  .seq .u{color:var(--cyan)}
+  .codons{display:flex; flex-wrap:wrap; gap:6px; direction:ltr; justify-content:flex-start}
+  .codon{
+    font-family:ui-monospace,monospace; font-size:13px; padding:7px 9px; border-radius:8px;
+    border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#dffbff;
+    text-align:center; min-width:58px;
+  }
+  .codon small{display:block; font-family:inherit; font-size:10.5px; color:var(--dim); margin-top:3px}
+  .codon.start{border-color:rgba(124,224,168,.75); background:rgba(124,224,168,.16)}
+  .codon.stop{border-color:rgba(240,138,138,.8); background:rgba(240,138,138,.16)}
+  .chain{display:flex; flex-wrap:wrap; gap:6px; direction:ltr; justify-content:flex-start}
+  .aa{
+    font-size:12.5px; padding:8px 11px; border-radius:999px; direction:rtl;
+    border:1px solid rgba(79,214,224,.35); background:rgba(79,214,224,.09); color:#dffbff;
+  }
+  .aa small{color:var(--dim); font-size:11px; margin-inline-start:4px}
+
+  section.about{margin-top:34px}
+  section.about h2{font-size:17px; color:var(--cyan); margin:0 0 10px}
+  section.about p{color:var(--dim); line-height:1.95; font-size:14.5px; margin:0 0 10px}
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px}
+  .card{padding:15px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .card b{display:block; margin-bottom:6px; font-size:14px}
+  .card span{color:var(--dim); font-size:13px; line-height:1.85}
+
+  footer.site{
+    border-top:1px solid var(--line); padding:22px clamp(14px,4vw,42px);
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;
+    color:var(--dim); font-size:13px;
+  }
+  footer.site .links{display:flex; gap:14px; flex-wrap:wrap}
+  .toast{
+    position:fixed; inset-inline:0; bottom:20px; margin:auto; width:max-content; max-width:90vw;
+    padding:10px 18px; border-radius:999px; font-size:14px; z-index:60; pointer-events:none;
+    background:rgba(4,20,27,.97); border:1px solid var(--line); color:var(--ink);
+    opacity:0; transform:translateY(10px); transition:.25s;
+  }
+  .toast.on{opacity:1; transform:none}
+  @media (max-width:560px){
+    .brand .txt{display:none}
+    .codon{min-width:50px; font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <div class="seal">AK</div>
+    <span class="txt">Eng Amer Karim · AK125</span>
+    <span style="color:var(--cyan); font-weight:700">جين</span>
+  </div>
+  <nav class="top">
+    <a href="#lab">المختبر</a>
+    <a href="#out">النتيجة</a>
+    <a href="#about">عن المشروع</a>
+  </nav>
+</header>
+
+<div class="scene-wrap">
+  <canvas id="scene" aria-label="مشهد معملي: حلزون DNA بيلف جوه أنبوبة، ونور أزرق بيروح وييجي"></canvas>
+  <div class="scene-cap">
+    <span>حلزون مزدوج بيلف جوه الأنبوبة — التسلسل بيتقرا من تحت لفوق</span>
+    <span id="clock">—</span>
+  </div>
+</div>
+
+<main>
+  <div class="hero">
+    <h1>جين</h1>
+    <p>اكتب تسلسل DNA بحروف A T G C، والصفحة تنسخه لـ mRNA وتقسّمه كودونات وتترجمه لأحماض أمينية بكود الكودونات الحقيقي — مع فحص كودون البداية والتوقف.</p>
+  </div>
+
+  <section class="panel" id="lab">
+    <h2>التسلسل (DNA)</h2>
+    <textarea id="dna" spellcheck="false" placeholder="ATGGCCTATTAA">ATGGCCTATTAA</textarea>
+    <div class="controls">
+      <div class="row">
+        <button class="btn" id="run">ترجم التسلسل</button>
+        <button class="btn ghost" id="sample">جين مثال</button>
+        <button class="btn ghost" id="random">جين عشوائي</button>
+        <button class="btn ghost" id="clear">مسح</button>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="sound" aria-pressed="true">الصوت: مفتوح</button>
+        <button class="btn ghost" id="copy">انسخ النتيجة</button>
+      </div>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="stats">
+      <div class="stat"><b id="s-bp">—</b><span>قواعد (bp)</span></div>
+      <div class="stat"><b id="s-codons">—</b><span>كودونات</span></div>
+      <div class="stat"><b id="s-aa">—</b><span>أحماض أمينية</span></div>
+      <div class="stat"><b id="s-stop">—</b><span>كودون توقف</span></div>
+    </div>
+  </section>
+
+  <section id="out">
+    <div class="block">
+      <h3>1) mRNA — بعد النسخ (T ← U)</h3>
+      <div class="seq" id="mrna">—</div>
+    </div>
+    <div class="block">
+      <h3>2) الكودونات — كل 3 قواعد</h3>
+      <div class="codons" id="codons"></div>
+    </div>
+    <div class="block">
+      <h3>3) سلسلة الأحماض الأمينية</h3>
+      <div class="chain" id="chain"></div>
+    </div>
+    <div class="block">
+      <h3>4) السلسلة المختصرة (حرف لكل حمض)</h3>
+      <div class="seq" id="short">—</div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>عن جين</h2>
+    <p>جين بيستخدم كود الكودونات القياسي (64 كودون: 61 بيشفّروا حمض أميني و3 بيوقفوا الترجمة). النسخ بيبدّل كل T بـ U، والترجمة بتقرا كل 3 قواعد مع بعض وترجع الحمض الأميني المقابل، وتقف عند أول كودون توقف (UAA / UAG / UGA). لو التسلسل مش من مضاعفات 3، الباقي بيتبلّغ عنه ومش بيترجم.</p>
+    <div class="grid3">
+      <div class="card"><b>كود حقيقي</b><span>الجدول كامل 64 كودون، مش تقدير ولا تبسيط.</span></div>
+      <div class="card"><b>فحص تلقائي</b><span>بيقولك لو فيه حروف مش من A T G C، ولو كودون البداية (ATG) مش موجود.</span></div>
+      <div class="card"><b>من التسلسل للبروتين</b><span>أربع خطوات ظاهرة قدامك: mRNA، الكودونات، السلسلة، والاختصار.</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div>Eng Amer Karim · AK125</div>
+  <div class="links">
+    <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+    <a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/amer_karim181/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* standard genetic code: codon(RNA) -> [3-letter, arabic, 1-letter] */
+  var CODE = {
+    UUU:["Phe","فينيل ألانين","F"], UUC:["Phe","فينيل ألانين","F"],
+    UUA:["Leu","ليوسين","L"], UUG:["Leu","ليوسين","L"],
+    CUU:["Leu","ليوسين","L"], CUC:["Leu","ليوسين","L"], CUA:["Leu","ليوسين","L"], CUG:["Leu","ليوسين","L"],
+    AUU:["Ile","إيزوليوسين","I"], AUC:["Ile","إيزوليوسين","I"], AUA:["Ile","إيزوليوسين","I"],
+    AUG:["Met","ميثيونين","M"],
+    GUU:["Val","فالين","V"], GUC:["Val","فالين","V"], GUA:["Val","فالين","V"], GUG:["Val","فالين","V"],
+    UCU:["Ser","سيرين","S"], UCC:["Ser","سيرين","S"], UCA:["Ser","سيرين","S"], UCG:["Ser","سيرين","S"],
+    CCU:["Pro","برولين","P"], CCC:["Pro","برولين","P"], CCA:["Pro","برولين","P"], CCG:["Pro","برولين","P"],
+    ACU:["Thr","ثريونين","T"], ACC:["Thr","ثريونين","T"], ACA:["Thr","ثريونين","T"], ACG:["Thr","ثريونين","T"],
+    GCU:["Ala","ألانين","A"], GCC:["Ala","ألانين","A"], GCA:["Ala","ألانين","A"], GCG:["Ala","ألانين","A"],
+    UAU:["Tyr","تيروزين","Y"], UAC:["Tyr","تيروزين","Y"],
+    UAA:["Stop","توقف","*"], UAG:["Stop","توقف","*"],
+    CAU:["His","هستيدين","H"], CAC:["His","هستيدين","H"],
+    CAA:["Gln","جلوتامين","Q"], CAG:["Gln","جلوتامين","Q"],
+    AAU:["Asn","أسباراجين","N"], AAC:["Asn","أسباراجين","N"],
+    AAA:["Lys","لايسين","K"], AAG:["Lys","لايسين","K"],
+    GAU:["Asp","أسبارتيك","D"], GAC:["Asp","أسبارتيك","D"],
+    GAA:["Glu","جلوتاميك","E"], GAG:["Glu","جلوتاميك","E"],
+    UGU:["Cys","سيستين","C"], UGC:["Cys","سيستين","C"],
+    UGA:["Stop","توقف","*"], UGG:["Trp","تريبتوفان","W"],
+    CGU:["Arg","أرجينين","R"], CGC:["Arg","أرجينين","R"], CGA:["Arg","أرجينين","R"], CGG:["Arg","أرجينين","R"],
+    AGU:["Ser","سيرين","S"], AGC:["Ser","سيرين","S"],
+    AGA:["Arg","أرجينين","R"], AGG:["Arg","أرجينين","R"],
+    GGU:["Gly","جليسين","G"], GGC:["Gly","جليسين","G"], GGA:["Gly","جليسين","G"], GGG:["Gly","جليسين","G"]
+  };
+  var STOPS = {UAA:1, UAG:1, UGA:1};
+
+  var elDna = document.getElementById("dna");
+  var elMsg = document.getElementById("msg");
+  var elMrna = document.getElementById("mrna");
+  var elCodons = document.getElementById("codons");
+  var elChain = document.getElementById("chain");
+  var elShort = document.getElementById("short");
+  var elToast = document.getElementById("toast");
+  var soundOn = true;
+  var last = null;
+
+  function toast(t){
+    elToast.textContent = t;
+    elToast.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ elToast.classList.remove("on"); }, 1700);
+  }
+  function say(kind, text){
+    elMsg.className = "msg on " + kind;
+    elMsg.textContent = text;
+  }
+  function hideMsg(){ elMsg.className = "msg"; elMsg.textContent = ""; }
+
+  var actx = null;
+  function beep(freq, dur){
+    if (!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime;
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = "triangle"; o.frequency.value = freq || 620;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.1, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.28));
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t + (dur || 0.3));
+    }catch(e){}
+  }
+
+  function clean(raw){
+    return (raw || "").toUpperCase().replace(/[^ATGC]/g, "");
+  }
+  function badChars(raw){
+    var up = (raw || "").toUpperCase().replace(/\s+/g, "");
+    var m = up.match(/[^ATGC]/g);
+    return m ? Array.from(new Set(m)) : [];
+  }
+
+  function analyze(raw){
+    var seq = clean(raw);
+    var mrna = seq.replace(/T/g, "U");
+    var codons = [];
+    for (var i = 0; i + 3 <= mrna.length; i += 3) codons.push(mrna.slice(i, i+3));
+    var rest = mrna.length % 3;
+    var aas = [];
+    var stopped = false;
+    var stopAt = -1;
+    for (var c = 0; c < codons.length; c++){
+      var entry = CODE[codons[c]] || ["?","غير معروف","?"];
+      var isStop = !!STOPS[codons[c]];
+      aas.push({ codon: codons[c], name: entry[0], ar: entry[1], one: entry[2], stop: isStop, index: c });
+      if (isStop && !stopped){ stopped = true; stopAt = c; }
+    }
+    return {
+      dna: seq, mrna: mrna, codons: codons, rest: rest, aas: aas,
+      stopped: stopped, stopAt: stopAt,
+      startOk: codons.length > 0 && codons[0] === "AUG"
+    };
+  }
+
+  function render(res, raw){
+    last = res;
+    var bad = badChars(raw);
+
+    elMrna.textContent = res.mrna || "—";
+    elMrna.innerHTML = (res.mrna || "—").replace(/U/g, '<span class="u">U</span>');
+
+    elCodons.innerHTML = "";
+    if (!res.codons.length){
+      elCodons.innerHTML = '<span style="color:var(--dim); font-size:13px">مفيش كودونات — التسلسل أقصر من 3 قواعد.</span>';
+    } else {
+      res.codons.forEach(function(cd, i){
+        var d = document.createElement("div");
+        d.className = "codon" + (i === 0 && cd === "AUG" ? " start" : "") + (STOPS[cd] ? " stop" : "");
+        var entry = CODE[cd] || ["?","?","?"];
+        d.innerHTML = cd + "<small>" + entry[0] + "</small>";
+        elCodons.appendChild(d);
+      });
+    }
+
+    elChain.innerHTML = "";
+    if (!res.aas.length){
+      elChain.innerHTML = '<span style="color:var(--dim); font-size:13px">لسه مفيش أحماض أمينية.</span>';
+    } else {
+      res.aas.forEach(function(a){
+        var s = document.createElement("span");
+        s.className = "aa";
+        s.textContent = a.name + " ";
+        var sm = document.createElement("small");
+        sm.textContent = a.codon;
+        s.appendChild(sm);
+        elChain.appendChild(s);
+      });
+    }
+
+    elShort.textContent = res.aas.length ? res.aas.map(function(a){ return a.one; }).join("") : "—";
+
+    document.getElementById("s-bp").textContent = res.dna.length;
+    document.getElementById("s-codons").textContent = res.codons.length;
+    document.getElementById("s-aa").textContent = res.aas.filter(function(a){ return !a.stop; }).length;
+    document.getElementById("s-stop").textContent = res.stopped ? ("نعم · كودون " + (res.stopAt + 1)) : "لأ";
+
+    var notes = [];
+    if (!res.dna.length){
+      say("err", "مفيش تسلسل. اكتب حروف من A T G C بس.");
+      return;
+    }
+    if (bad.length){
+      notes.push("شيلت حروف مش من A T G C: " + bad.join(" "));
+    }
+    if (res.rest) notes.push("آخر " + res.rest + " قاعدة زيادة (التسلسل مش مضاعف 3) ومش هتترجم.");
+    if (!res.startOk) notes.push("مفيش كودون بداية AUG في الأول — في الطبيعة الترجمة بتبدأ منه.");
+    if (!res.stopped) notes.push("مفيش كودون توقف (UAA / UAG / UGA) في التسلسل.");
+    if (notes.length){
+      say("warn", notes.join(" · "));
+    } else {
+      say("ok", "تسلسل سليم: بداية AUG، و" + res.aas.filter(function(a){return !a.stop;}).length + " حمض أميني، وكودون توقف في الآخر.");
+    }
+  }
+
+  function run(){
+    var raw = elDna.value;
+    var res = analyze(raw);
+    render(res, raw);
+    beep(res.dna.length ? 640 : 300);
+    if (res.stopped) setTimeout(function(){ beep(430, 0.2); }, 130);
+  }
+
+  function resultText(){
+    if (!last || !last.dna) return "جين — مفيش نتيجة\nEng Amer Karim · AK125";
+    var r = last;
+    var lines = [];
+    lines.push("جين — نتيجة الترجمة");
+    lines.push("");
+    lines.push("DNA: " + r.dna);
+    lines.push("mRNA: " + r.mrna);
+    lines.push("كودونات: " + r.codons.length + (r.rest ? (" (+" + r.rest + " قاعدة زيادة)") : ""));
+    lines.push("");
+    lines.push(r.aas.map(function(a){ return a.codon + " = " + a.name; }).join("\n"));
+    lines.push("");
+    lines.push("السلسلة: " + r.aas.map(function(a){ return a.one; }).join(""));
+    lines.push("");
+    lines.push("Eng Amer Karim · AK125");
+    return lines.join("\n");
+  }
+
+  document.getElementById("run").addEventListener("click", run);
+  document.getElementById("sample").addEventListener("click", function(){
+    elDna.value = "ATGGCTAGCAAAGGAGAAGAACTGTTTACTGGTGTAGTCCCAATTTTGGTAGAATTAGATGGTGATGTCAATGGTCATAAATTTTCTGTAAGTGGAGAAGGTGAAGGTGATGCAACATATGGAAAACTTACACTTAAATTTATTTGTACTACTGGTAAATTACCTGTTCCATGGCCTACATTAGTAACTACTTTTGGTTATGGTTTACATTGTTTTGCTTATTAA";
+    run(); toast("جين مثال — 213 قاعدة");
+  });
+  document.getElementById("random").addEventListener("click", function(){
+    var bases = ["A","T","G","C"];
+    var n = 3 * (12 + Math.floor(Math.random()*18));
+    var s = "ATG";
+    for (var i = 3; i < n - 3; i++) s += bases[Math.floor(Math.random()*4)];
+    s += "TAA";
+    elDna.value = s;
+    run(); toast("جين عشوائي — " + s.length + " قاعدة");
+  });
+  document.getElementById("clear").addEventListener("click", function(){
+    elDna.value = "";
+    elMrna.textContent = "—"; elCodons.innerHTML = ""; elChain.innerHTML = ""; elShort.textContent = "—";
+    ["s-bp","s-codons","s-aa","s-stop"].forEach(function(id){ document.getElementById(id).textContent = "—"; });
+    hideMsg(); last = null; beep(320, 0.18); toast("اتمسح");
+  });
+  document.getElementById("copy").addEventListener("click", function(){
+    var txt = resultText();
+    function ok(){ toast("اتنسخ — جاهز في أي مكان"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fb(txt, ok); });
+    } else fb(txt, ok);
+  });
+  function fb(txt, ok){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ toast("مش قادر ينسخ من المتصفح ده"); }
+    document.body.removeChild(ta);
+  }
+  var sBtn = document.getElementById("sound");
+  sBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    sBtn.textContent = "الصوت: " + (soundOn ? "مفتوح" : "مقفول");
+    sBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) beep(700, 0.2);
+  });
+  elDna.addEventListener("input", function(){
+    clearTimeout(elDna._t);
+    elDna._t = setTimeout(run, 320);
+  });
+
+  /* clock */
+  function tick(){
+    var d = new Date();
+    document.getElementById("clock").textContent =
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* scene: rotating double helix in a tube */
+  var cv = document.getElementById("scene");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var raf = 0, t0 = performance.now();
+
+  function size(){
+    var r = cv.getBoundingClientRect();
+    W = Math.max(320, Math.round(r.width));
+    H = Math.max(160, Math.round(r.height));
+    cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.direction = "ltr";
+  }
+
+  function helix(cx, top, bottom, amp, phase, t){
+    var N = 44;
+    var pts1 = [], pts2 = [];
+    for (var i = 0; i <= N; i++){
+      var p = i / N;
+      var y = top + (bottom - top) * p;
+      var a = phase + p * Math.PI * 5.2 + t * 0.9;
+      var x1 = cx + Math.sin(a) * amp;
+      var x2 = cx + Math.sin(a + Math.PI) * amp;
+      pts1.push([x1, y]); pts2.push([x2, y]);
+    }
+    // rungs
+    for (var i = 0; i <= N; i += 2){
+      ctx.beginPath();
+      ctx.moveTo(pts1[i][0], pts1[i][1]);
+      ctx.lineTo(pts2[i][0], pts2[i][1]);
+      ctx.strokeStyle = "rgba(124,224,168,0.20)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    // strands
+    [pts1, pts2].forEach(function(pts, k){
+      ctx.beginPath();
+      pts.forEach(function(pt, i){ i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); });
+      ctx.strokeStyle = k === 0 ? "rgba(79,214,224,0.95)" : "rgba(124,224,168,0.9)";
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+    });
+    // base dots
+    for (var i = 0; i <= N; i += 4){
+      [[pts1[i], "rgba(140,240,250,0.9)"], [pts2[i], "rgba(160,245,190,0.9)"]].forEach(function(pair){
+        ctx.beginPath();
+        ctx.arc(pair[0][0], pair[0][1], 2.1, 0, Math.PI*2);
+        ctx.fillStyle = pair[1];
+        ctx.fill();
+      });
+    }
+  }
+
+  function draw(now){
+    var t = (now - t0) / 1000;
+    ctx.clearRect(0,0,W,H);
+
+    // lab wall
+    var wall = ctx.createLinearGradient(0,0,0,H);
+    wall.addColorStop(0,"#071a22"); wall.addColorStop(1,"#04121a");
+    ctx.fillStyle = wall; ctx.fillRect(0,0,W,H);
+
+    // soft blue light from the right
+    var gl = ctx.createRadialGradient(W*0.78,H*0.2,10,W*0.78,H*0.2,W*0.5);
+    gl.addColorStop(0,"rgba(79,214,224,0.22)"); gl.addColorStop(1,"rgba(79,214,224,0)");
+    ctx.fillStyle = gl; ctx.fillRect(0,0,W,H);
+
+    // bench
+    var by = H*0.82;
+    var bench = ctx.createLinearGradient(0,by,0,H);
+    bench.addColorStop(0,"#123038"); bench.addColorStop(1,"#0a1c22");
+    ctx.fillStyle = bench; ctx.fillRect(0,by,W,H-by);
+    ctx.fillStyle = "rgba(160,240,250,0.10)"; ctx.fillRect(0,by,W,1.5);
+
+    // tube glass
+    var cx = W*0.30, top = H*0.10, bot = by - H*0.02, amp = Math.min(W*0.075, 44);
+    ctx.beginPath();
+    ctx.moveTo(cx - amp*1.7, top);
+    ctx.lineTo(cx - amp*1.7, bot - 14);
+    ctx.quadraticCurveTo(cx - amp*1.7, bot, cx, bot);
+    ctx.quadraticCurveTo(cx + amp*1.7, bot, cx + amp*1.7, bot - 14);
+    ctx.lineTo(cx + amp*1.7, top);
+    ctx.strokeStyle = "rgba(190,245,255,0.28)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "rgba(120,220,235,0.05)";
+    ctx.fill();
+
+    // liquid line
+    ctx.beginPath();
+    ctx.moveTo(cx - amp*1.68, H*0.30);
+    ctx.lineTo(cx + amp*1.68, H*0.30);
+    ctx.strokeStyle = "rgba(124,224,168,0.25)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    helix(cx, top + 18, bot - 20, amp, 0, t);
+
+    // second small helix on the right (sample dish)
+    var cx2 = W*0.72;
+    ctx.beginPath();
+    ctx.arc(cx2, by - H*0.03, Math.min(W*0.055, 34), Math.PI, Math.PI*2);
+    ctx.strokeStyle = "rgba(190,245,255,0.25)"; ctx.lineWidth = 2; ctx.stroke();
+    helix(cx2, by - H*0.16, by - H*0.04, Math.min(W*0.03, 17), 1.4, -t*0.7);
+
+    // floating specks
+    for (var i=0;i<26;i++){
+      var px = (i*97 + t*14) % W;
+      var py = H*0.15 + ((i*53) % Math.max(40, H*0.6));
+      var a = 0.10 + 0.22*Math.abs(Math.sin(t*1.1 + i));
+      ctx.beginPath(); ctx.arc(px, py, 1.3, 0, Math.PI*2);
+      ctx.fillStyle = "rgba(180,245,255," + a.toFixed(2) + ")"; ctx.fill();
+    }
+
+    // vignette
+    var vig = ctx.createRadialGradient(W/2,H*0.5,H*0.22,W/2,H*0.5,H*0.95);
+    vig.addColorStop(0,"rgba(0,0,0,0)"); vig.addColorStop(1,"rgba(0,0,0,0.5)");
+    ctx.fillStyle = vig; ctx.fillRect(0,0,W,H);
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", function(){
+    cancelAnimationFrame(raf); size(); raf = requestAnimationFrame(draw);
+  });
+  size(); raf = requestAnimationFrame(draw);
+
+  /* test hook */
+  window.__gene = {
+    analyze: function(seq){
+      var r = analyze(seq);
+      return {
+        dna: r.dna, mrna: r.mrna, codons: r.codons.length, rest: r.rest,
+        aa: r.aas.filter(function(a){ return !a.stop; }).length,
+        protein: r.aas.map(function(a){ return a.one; }).join(""),
+        stopped: r.stopped, startOk: r.startOk
+      };
+    },
+    run: run,
+    text: resultText,
+    codeSize: Object.keys(CODE).length
+  };
+
+  run();
+})();
+</script>
+</body>
+</html>
